@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			main { width: 720px; max-width: calc(100% - 2em); }
+			.intro { margin-bottom: 3rem; }
+			.intro p { color: rgb(var(--gray)); line-height: 1.6; }
+			ul.posts { list-style: none; padding: 0; margin: 0; }
+			ul.posts li { margin-bottom: 2rem; }
+			ul.posts a { text-decoration: none; }
+			ul.posts h2 { margin: 0 0 0.25rem 0; font-size: 1.4rem; line-height: 1.3; }
+			ul.posts a:hover h2 { color: var(--accent); }
+			.date { color: rgb(var(--gray)); font-size: 0.9rem; }
+			.summary { color: rgb(var(--gray)); margin: 0.4rem 0 0 0; line-height: 1.5; }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<h1>Ravikiran Jois</h1>
+				<p>
+					I build developer tools. Mostly I write about the parts of software
+					engineering that quietly cost teams time - flaky tests, CI, and the
+					gap between what our tooling tells us and what we actually needed to know.
+				</p>
+			</section>
+			<section>
+				<ul class="posts">
+					{posts.map((post) => (
+						<li>
+							<a href={`/blog/${post.id}/`}>
+								<h2>{post.data.title}</h2>
+							</a>
+							<span class="date"><FormattedDate date={post.data.pubDate} /></span>
+							<p class="summary">{post.data.description}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,31 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`About | ${SITE_TITLE}`} description="About Ravikiran Jois" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>About</h1>
+			<p>
+				I build developer tools, and I write about the problems that led to them.
+			</p>
+			<p>
+				Current project: <a href="https://github.com/ravikiranjois1/Anneal">Anneal</a>,
+				an open-source tool that finds the flaky tests actually costing you CI time -
+				and is being built to reproduce and repair them, not just list them.
+			</p>
+			<p>
+				Find me on <a href="https://github.com/ravikiranjois1">GitHub</a>.
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
